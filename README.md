@@ -69,12 +69,53 @@ Downloads/
 ```powershell
 git clone https://github.com/Jabbarbaloch1/windows-download-organizer.git
 cd windows-download-organizer
+```
+
+## ▶️ How to Use
+
+**1. Start the organizer**
+
+```powershell
 python automate.py
 ```
 
-Press `CTRL + C` to stop.
+You should see:
 
-## ⚙️ Configuration
+```text
+Watching: C:\Users\YourName\Downloads
+Press CTRL+C to stop.
+```
+
+**2. Download files as normal**
+
+Leave the window open. Every file that lands in your Downloads folder is moved automatically:
+
+```text
+Moved: invoice.pdf -> Documents
+Moved: photo.png -> Images
+Moved: setup.exe -> Installers
+Moved: data.xyz -> Others\XYZ
+```
+
+**3. Stop it**
+
+Press `CTRL + C` in the terminal.
+
+**Tips**
+
+- If `python` isn't recognized, try `py automate.py`.
+- Keep this project folder **outside** the top level of Downloads if you can (for example `Documents\Projects`), so the script never touches its own files.
+- For hands-free use, see "Run Automatically at Startup" below.
+
+## ⚙️ How It Works
+
+1. Every 5 seconds the script scans the top level of your Downloads folder.
+2. It skips folders, temp files (`.crdownload`, `.part`, ...) and files still being written.
+3. It looks up the file extension and picks a category folder.
+4. It creates the folder if needed and moves the file there.
+5. If a file with the same name exists, it renames it to `name_1.ext`, `name_2.ext`, and so on.
+
+## 🔧 Configuration
 
 Open `automate.py` and edit the settings at the top:
 
@@ -104,23 +145,4 @@ To stop it later, end `pythonw.exe` in Task Manager.
 |---|---|
 | `Python was not found` | Install Python and tick **Add to PATH**, then open a new terminal. Or try `py automate.py`. |
 | Files aren't moving | They may still be downloading or open in another program. They are retried every scan. |
-| Wrong folder for an extension | Move it to a different category in `CATEGORIES`. |
-
-## 🗺️ Roadmap
-
-- [ ] GUI
-- [ ] Activity log file
-- [ ] Config file (no code edits needed)
-- [ ] Optional sorting by date
-
-## 🤝 Contributing
-
-Issues and pull requests are welcome. Fork the repo, make your change, and open a PR.
-
-## 📜 License
-
-Released under the [MIT License](LICENSE). Add a `LICENSE` file via GitHub: **Add file > Create new file > name it `LICENSE`** and pick the MIT template.
-
-## 👤 Author
-
-**Abdul Jabbar** ([@Jabbarbaloch1](https://github.com/Jabbarbaloch1))
+| Wrong folder for an extension | Move it to a different category in `CATEGORIES`.
